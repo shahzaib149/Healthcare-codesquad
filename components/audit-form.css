@@ -1,0 +1,29 @@
+/* Multi-step audit form. Builds on the .if-* card/field styles in inquiry-form.css. */
+.af-step{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:var(--ds-space-4)}
+.af-progress{height:6px;border-radius:99px;background:var(--ds-line);overflow:hidden}
+.af-progress span{display:block;height:100%;background:var(--ds-accent-deep,var(--ds-ink));border-radius:99px;transition:width .3s ease}
+.af-count{margin:0;font-size:var(--ds-fs-small);color:var(--ds-muted)}
+.af-q{padding:0;margin:0 0 var(--ds-space-2);font-size:clamp(20px,3vw,26px);font-weight:var(--ds-fw-bold);line-height:1.25;color:var(--ds-ink);outline:none}
+
+.af-options{display:flex;flex-direction:column;gap:var(--ds-space-3)}
+.af-opt{
+  text-align:left;width:100%;cursor:pointer;font:inherit;color:var(--ds-ink);
+  background:var(--ds-bg);border:1px solid var(--ds-line);border-radius:var(--ds-r-md,12px);
+  padding:14px 18px;transition:border-color .15s,background .15s,transform .15s;
+}
+.af-opt:hover{border-color:var(--ds-accent-deep,var(--ds-ink));background:var(--ds-accent-soft)}
+.af-opt:focus-visible{outline:2px solid var(--ds-accent-deep,var(--ds-ink));outline-offset:2px}
+.af-opt.is-selected{border-color:var(--ds-accent-deep,var(--ds-ink));background:var(--ds-accent-soft);font-weight:var(--ds-fw-bold)}
+
+.af-other{display:flex;flex-direction:column;gap:var(--ds-space-2);margin-top:var(--ds-space-2)}
+.af-continue{align-self:flex-start}
+.af-back{
+  align-self:flex-start;background:none;border:0;padding:4px 0;cursor:pointer;font:inherit;
+  color:var(--ds-muted);text-decoration:underline;text-underline-offset:2px;
+}
+.af-back:hover{color:var(--ds-ink)}
+.af-notice{margin:0;font-size:var(--ds-fs-small);color:var(--ds-muted)}
+
+@media (prefers-reduced-motion:reduce){
+  .af-progress span,.af-opt{transition:none}
+}

@@ -3,6 +3,11 @@ import { deleteLeadAction } from '../actions';
 
 export const dynamic = 'force-dynamic';
 
+const AUDIT_LABELS = {
+  businessType: 'Business type', role: 'Role', challenge: 'Challenge', clientSource: 'Client source',
+  responseTime: 'Response time', budget: 'Monthly budget', timeline: 'Timeline',
+};
+
 export default async function LeadsPage({ searchParams }) {
   let leads = [];
   let loadError = '';
@@ -38,6 +43,11 @@ export default async function LeadsPage({ searchParams }) {
                 <div className="dash-lead-detail">
                   {p.phone ? <span><b>Phone:</b> {p.phone}</span> : null}
                   {p.business ? <span><b>Business:</b> {p.business}</span> : null}
+                  {/* Growth & Booking Audit answers from the /contact page */}
+                  {p.tags?.length ? <span><b>Tags:</b> {p.tags.join(', ')}</span> : null}
+                  {p.audit ? Object.entries(AUDIT_LABELS).map(([k, label]) => (
+                    p.audit[k] ? <span key={k}><b>{label}:</b> {p.audit[k]}</span> : null
+                  )) : null}
                   {/* Extra fields sent by the /work-with-us application form */}
                   {p.practice ? <span><b>Practice:</b> {p.practice}</span> : null}
                   {p.website ? <span><b>Website:</b> {p.website}</span> : null}
