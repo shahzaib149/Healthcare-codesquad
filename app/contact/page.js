@@ -4,6 +4,7 @@ import '../../components/audit-form.css';
 import './contact.css';
 
 export const metadata = {
+  alternates: { canonical: '/contact' },
   title: 'Contact Us | CodeSquad',
   description: 'Get in touch with CodeSquad. Send an inquiry, call, email or book a free consultation. We usually reply within one business day.',
 };

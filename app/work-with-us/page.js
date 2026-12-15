@@ -2,6 +2,7 @@ import ApplicationForm from '../../components/ApplicationForm';
 import './work-with-us.css';
 
 export const metadata = {
+  alternates: { canonical: '/work-with-us' },
   title: 'Work With Us — Apply | CodeSquad',
   description: 'Apply to work with CodeSquad. We work with medical clinics, med spas, dental practices and plastic surgery practices that want to be found, chosen and booked.',
 };

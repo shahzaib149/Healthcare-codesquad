@@ -1,5 +1,6 @@
-import { notFound } from 'next/navigation';
-import { getPosts, getPost } from '../../../lib/store';
+import { notFound, permanentRedirect } from 'next/navigation';
+import { getPosts, getPost, HEALTHCARE_POST_SLUGS } from '../../../lib/store';
+import { MAIN_URL } from '../../../lib/site';
 import { topicOf, readingTime } from '../../../lib/postTopics';
 import '../insights.css';
 
@@ -14,7 +15,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const p = await getPost(params.slug);
   if (!p) return { title: 'Article | CodeSquad' };
-  return { title: `${p.title} | CodeSquad`, description: p.excerpt };
+  return { title: `${p.title} | CodeSquad`, description: p.excerpt, alternates: { canonical: `/blog/${p.slug}` } };
 }
 
 const BOOKING_URL = 'https://calendly.com/code_squad/30min';
@@ -94,6 +95,8 @@ function After({ related }) {
 }
 
 export default async function Page({ params }) {
+  // Posts not published on this site belong to the main site.
+  if (!HEALTHCARE_POST_SLUGS.has(params.slug)) permanentRedirect(`${MAIN_URL}/blog/${params.slug}`);
   const post = await getPost(params.slug);
   const raw = post?.body || '';
   if (!raw) notFound();

@@ -5,6 +5,7 @@ import './home.css';
 import '../components/inquiry-form.css';
 export const dynamic = 'force-static';
 export const metadata = {
+  alternates: { canonical: '/' },
   title: 'CodeSquad | Found. Chosen. Booked. — Patient Growth for Medical Practices',
   description: 'Medical advertising, SEO, AEO and GEO, and instant patient follow-up for clinics, med spas, dentists and plastic surgeons. Get found, get chosen, get booked.'
 };

@@ -9,7 +9,7 @@ export function generateStaticParams() { return SERVICES.map((s) => ({ slug: s.s
 export function generateMetadata({ params }) {
   const s = getService(params.slug);
   if (!s) return {};
-  return { title: `${s.title} | CodeSquad`, description: s.lead };
+  return { title: `${s.title} | CodeSquad`, description: s.lead, alternates: { canonical: `/services/${s.slug}` } };
 }
 
 export default function ServicePage({ params }) {

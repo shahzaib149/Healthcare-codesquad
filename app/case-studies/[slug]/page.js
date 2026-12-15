@@ -1,6 +1,7 @@
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { getCases, getCase, getPublishedCases } from '../../../lib/store';
-import { CASE_SERVICES } from '../../../lib/caseServices';
+import { CASE_SERVICES, isHealthcareCase } from '../../../lib/caseServices';
+import { MAIN_URL } from '../../../lib/site';
 import '../results.css';
 
 export const revalidate = 30;
@@ -8,13 +9,19 @@ export const dynamicParams = true;
 
 export async function generateStaticParams() {
   const cases = await getCases();
-  return cases.map((p) => ({ slug: p.slug }));
+  return cases.filter((p) => isHealthcareCase(p.slug)).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }) {
+  if (!isHealthcareCase(params.slug)) return {};
   const p = await getCase(params.slug);
   if (!p) return { title: 'Case Study | CodeSquad' };
-  return { title: `${p.name} — Case Study | CodeSquad`, description: p.tagline };
+  // Same content as the main site's page, so that page is the one search engines rank.
+  return {
+    title: `${p.name} — Case Study | CodeSquad`,
+    description: p.tagline,
+    alternates: { canonical: `${MAIN_URL}/case-studies/${p.slug}` },
+  };
 }
 
 const CallArrow = () => (
@@ -59,12 +66,14 @@ function Related({ items }) {
 }
 
 export default async function Page({ params }) {
+  // Non-healthcare case studies live on the main site only.
+  if (!isHealthcareCase(params.slug)) permanentRedirect(`${MAIN_URL}/case-studies/${params.slug}`);
   const item = await getCase(params.slug);
   const html = refreshCta(item?.body || '');
   if (!html) notFound();
 
   // Up to three related studies: same industry first, then healthcare, then anything else.
-  const all = (await getPublishedCases()).filter((c) => c.slug !== item.slug);
+  const all = (await getPublishedCases()).filter((c) => c.slug !== item.slug && isHealthcareCase(c.slug));
   const rank = (c) => (c.filter === item.filter ? 0 : c.filter === 'Healthcare and wellness' ? 1 : 2);
   const related = all.map((c, i) => ({ c, i })).sort((a, b) => rank(a.c) - rank(b.c) || a.i - b.i).slice(0, 3).map((x) => x.c);
 

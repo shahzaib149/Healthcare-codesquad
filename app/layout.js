@@ -3,12 +3,13 @@ import './design-system.css';
 import './legacy-theme.css';
 import './motion.css';
 import SiteChrome from '../components/SiteChrome';
+import { SITE_URL } from '../lib/site';
 
 // Favicon comes from the file-based convention (app/favicon.ico, app/icon.png,
 // app/apple-icon.png) so it's served from a stable, crawlable URL — Google's
 // favicon indexing doesn't pick up data: URIs, which this used to be.
 export const metadata = {
-  metadataBase: new URL('https://www.codesquad.ai'),
+  metadataBase: new URL(SITE_URL),
   title: 'CodeSquad — Found. Chosen. Booked.',
   description: 'CodeSquad builds one connected growth system — ads, landing pages, CRM, 60-second follow-up, booking, SEO content and reporting — built into your existing stack. No rip-and-replace.'
 };

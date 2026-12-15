@@ -1,8 +1,9 @@
 import { getPublishedCases } from '../../lib/store';
-import { CASE_SERVICES, SERVICE_FILTERS, INDUSTRY_FILTERS, DEFAULT_INDUSTRY } from '../../lib/caseServices';
+import { CASE_SERVICES, SERVICE_FILTERS, INDUSTRY_FILTERS, DEFAULT_INDUSTRY, isHealthcareCase } from '../../lib/caseServices';
 import './results.css';
 export const revalidate = 30;
 export const metadata = {
+  alternates: { canonical: '/case-studies' },
   title: 'Results & Case Studies | CodeSquad',
   description: 'Case studies from CodeSquad: patient growth systems, SEO, ads and follow-up for med spas, dental practices and clinics, plus our wider automation work.'
 };
@@ -12,7 +13,7 @@ const Arrow = () => (
 );
 
 export default async function Page() {
-  const caseStudies = await getPublishedCases();
+  const caseStudies = (await getPublishedCases()).filter((c) => isHealthcareCase(c.slug));
   const industries = INDUSTRY_FILTERS.filter((f) => f === 'All' || caseStudies.some((c) => c.filter === f));
   const services = SERVICE_FILTERS.filter((s) => caseStudies.some((c) => CASE_SERVICES[c.slug]?.tags.includes(s)));
   return (

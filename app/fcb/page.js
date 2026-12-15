@@ -1,6 +1,7 @@
 import './fcb.css';
 
 export const metadata = {
+  alternates: { canonical: '/fcb' },
   title: 'Found. Chosen. Booked. — The Patient Growth System | CodeSquad',
   description: 'How CodeSquad finds and fixes the leaks between a patient search and a booked appointment, for clinics, med spas, dental and plastic surgery practices. Backed by the Clinic Transformation Guarantee.',
 };

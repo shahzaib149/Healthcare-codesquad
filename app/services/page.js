@@ -2,6 +2,7 @@ import { SERVICES } from '../../content/services.config';
 import './services.css';
 
 export const metadata = {
+  alternates: { canonical: '/services' },
   title: 'Services — SEO, AEO & GEO, Paid Ads, Websites, Follow-up | CodeSquad',
   description: 'Healthcare marketing services from CodeSquad: medical SEO, AEO & GEO for AI search, paid advertising, website design and instant follow-up with CRM.',
 };
